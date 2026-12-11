@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GraciasPaís · Cafetería de especialidad y almacén orgánico · General Rodríguez</title>
+<meta name="description" content="GraciasPaís: café de especialidad 100% colombiano, pastelería artesanal y productos orgánicos y agroecológicos. Panes de masa madre, granolas, lácteos y dulces. Venta mayorista y minorista.">
+<link rel="icon" href="img/logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Dancing+Script:wght@600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --selva:#1e3a28; --selva2:#2c5536; --hoja:#5f8a3a; --brote:#a7c46b;
+    --madera:#5b3a25; --madera2:#7b5234; --trigo:#e2c084; --trigo2:#f3e6c9; --papel:#faf5ea; --tinta:#2a2119;
+    --sombra:0 10px 30px rgba(40,28,18,.12);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Nunito,system-ui,sans-serif;background:var(--papel);color:var(--tinta);line-height:1.6}
+  a{color:inherit}
+  img{display:block;max-width:100%}
+  .script{font-family:'Dancing Script',cursive}
+  h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:700;line-height:1.1}
+
+  header{position:sticky;top:0;z-index:30;background:rgba(91,58,37,.97);color:#fff;box-shadow:0 2px 14px rgba(0,0,0,.18)}
+  .barra{max-width:1150px;margin:auto;display:flex;align-items:center;gap:1rem;padding:.55rem 1.1rem}
+  .barra .logo{height:46px;width:auto;border-radius:8px}
+  nav{display:flex;gap:.2rem;margin-left:auto;flex-wrap:wrap}
+  nav a{text-decoration:none;font-weight:700;font-size:.9rem;padding:.45rem .85rem;border-radius:999px;color:var(--trigo2)}
+  nav a.activa{background:var(--trigo);color:var(--madera)}
+  .btn-carrito{position:relative;background:var(--hoja);border:0;color:#fff;border-radius:999px;padding:.5rem .95rem;font:700 .9rem Nunito,sans-serif;cursor:pointer}
+  .btn-carrito b{position:absolute;top:-6px;right:-6px;background:var(--trigo);color:var(--madera);border-radius:999px;min-width:22px;height:22px;font-size:.75rem;display:grid;place-items:center;padding:0 5px}
+
+  .pestana{display:none;animation:aparece .4s ease}
+  .pestana.activa{display:block}
+  @keyframes aparece{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  .envoltorio{max-width:1150px;margin:auto;padding:4rem 1.1rem}
+  .etiqueta{display:inline-block;font-weight:800;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--hoja)}
+  h2{font-size:clamp(2rem,4.3vw,3rem);margin:.3rem 0 1rem;color:var(--selva)}
+  h2 .script{color:var(--madera2);font-weight:600}
+  .bajada{max-width:640px;color:#5a4a3c;font-size:1.05rem}
+  .boton{display:inline-flex;align-items:center;gap:.45rem;padding:.8rem 1.4rem;border-radius:999px;font:800 .95rem Nunito,sans-serif;text-decoration:none;border:2px solid currentColor;cursor:pointer;background:none;transition:.2s}
+  .boton.lleno{background:var(--trigo);border-color:var(--trigo);color:var(--madera)}
+  .boton.verde{background:var(--hoja);border-color:var(--hoja);color:#fff}
+  .boton:hover{transform:translateY(-2px)}
+
+  /* portada: el cafetal */
+  .portada{position:relative;min-height:calc(100vh - 62px);display:grid;align-items:center;color:#fff;overflow:hidden;
+    background:linear-gradient(100deg,rgba(20,38,26,.92) 0%,rgba(20,38,26,.72) 45%,rgba(20,38,26,.15) 100%),url(img/cafetal.webp) center/cover}
+  .portada .envoltorio{position:relative;z-index:1}
+  .portada .logo-grande{width:min(330px,70vw);border-radius:18px;box-shadow:0 16px 40px rgba(0,0,0,.35);margin-bottom:1.6rem}
+  .portada h1{font-size:clamp(2.3rem,5.5vw,4rem);max-width:640px}
+  .portada h1 .script{color:var(--trigo);font-weight:600}
+  .portada p{max-width:520px;margin:1rem 0 1.8rem;color:#e8efe2;font-size:1.1rem}
+  .portada .boton{color:#fff}
+  .trigal{position:absolute;left:0;right:0;bottom:-1px;height:60px;background:var(--papel);
+    -webkit-mask:radial-gradient(30px 30px at 30px 0,transparent 98%,#000) 0 0/60px 60px repeat-x;mask:radial-gradient(30px 30px at 30px 0,transparent 98%,#000) 0 0/60px 60px repeat-x}
+
+  .sellos{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin-top:-1rem}
+  .sello{background:#fff;border-radius:18px;padding:1.3rem;box-shadow:var(--sombra);display:flex;gap:.9rem;align-items:center}
+  .sello span{font-size:1.9rem}
+  .sello b{display:block;color:var(--selva);font-size:1.02rem}
+  .sello small{color:#7a6a5b}
+
+  .dos{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+  .foto-redonda{border-radius:28px;overflow:hidden;box-shadow:var(--sombra);aspect-ratio:4/5}
+  .foto-redonda img{width:100%;height:100%;object-fit:cover}
+  .cita{font-family:Fraunces,serif;font-style:italic;font-size:1.35rem;color:var(--madera2);border-left:4px solid var(--trigo);padding-left:1rem;margin:1.4rem 0}
+
+  .franja-cafe{background:linear-gradient(135deg,var(--selva),var(--selva2));color:#fff}
+  .franja-cafe h2{color:#fff}
+  .franja-cafe .bajada{color:#dfe9d6}
+  .franja-cafe .cuadro{border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.35);border:6px solid var(--madera2)}
+
+  /* tienda */
+  .filtros{display:flex;gap:.5rem;flex-wrap:wrap;margin:1.5rem 0 2rem}
+  .filtros button{border:2px solid var(--madera2);background:none;color:var(--madera2);border-radius:999px;padding:.4rem 1rem;font:700 .88rem Nunito,sans-serif;cursor:pointer}
+  .filtros button.activa{background:var(--madera2);color:#fff}
+  .grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:1.2rem}
+  .prod{background:#fff;border-radius:20px;overflow:hidden;box-shadow:var(--sombra);display:flex;flex-direction:column;transition:.25s}
+  .prod:hover{transform:translateY(-4px)}
+  .prod .img{aspect-ratio:1;background:linear-gradient(135deg,var(--trigo2),#efdcb4);display:grid;place-items:center;font-size:3.4rem;overflow:hidden}
+  .prod .img img{width:100%;height:100%;object-fit:cover}
+  .prod .cuerpo{padding:1rem 1.1rem 1.1rem;display:flex;flex-direction:column;gap:.3rem;flex:1}
+  .prod .cat{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--hoja)}
+  .prod h3{font-size:1.12rem;color:var(--tinta)}
+  .prod p{font-size:.86rem;color:#7a6a5b;flex:1}
+  .prod .pie{display:flex;align-items:center;justify-content:space-between;margin-top:.5rem}
+  .prod .precio{font-weight:800;font-size:1.1rem;color:var(--madera)}
+  .agregar{border:0;background:var(--hoja);color:#fff;width:40px;height:40px;border-radius:50%;font-size:1.4rem;cursor:pointer;transition:.2s}
+  .agregar:hover{background:var(--selva)}
+  .agregar.ok{background:var(--trigo);color:var(--madera)}
+  .mayorista{margin-top:2.5rem;background:var(--trigo2);border-radius:20px;padding:1.4rem 1.6rem;display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .mayorista .boton{color:var(--madera)}
+
+  /* carrito */
+  .velo{position:fixed;inset:0;background:rgba(20,15,10,.5);z-index:40;opacity:0;pointer-events:none;transition:.25s}
+  .velo.abierto{opacity:1;pointer-events:auto}
+  .cajon{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--papel);z-index:41;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}
+  .cajon.abierto{transform:none}
+  .cajon header{position:static;background:var(--madera);display:flex;justify-content:space-between;align-items:center;padding:1rem 1.2rem}
+  .cajon header h3{font-size:1.4rem}
+  .cajon header button{background:none;border:0;color:#fff;font-size:1.6rem;cursor:pointer}
+  .items{flex:1;overflow:auto;padding:1rem 1.2rem}
+  .item{display:grid;grid-template-columns:1fr auto;gap:.3rem;padding:.8rem 0;border-bottom:1px dashed #d8c8a8}
+  .item b{font-size:.95rem}
+  .item small{color:#7a6a5b}
+  .cant{display:flex;align-items:center;gap:.4rem}
+  .cant button{width:28px;height:28px;border-radius:50%;border:2px solid var(--madera2);background:none;color:var(--madera2);font-weight:800;cursor:pointer}
+  .vacio{text-align:center;color:#7a6a5b;padding:3rem 1rem}
+  .cierre{padding:1.2rem;border-top:1px solid #e3d5ba;display:grid;gap:.7rem;background:#fff}
+  .cierre .total{display:flex;justify-content:space-between;font-family:Fraunces,serif;font-size:1.35rem;color:var(--selva)}
+  .cierre input,.cierre select{font:inherit;padding:.65rem .8rem;border:2px solid #e3d5ba;border-radius:12px;background:var(--papel)}
+  .cierre .boton{justify-content:center;color:#fff}
+
+  /* carta */
+  .carta{background:#f1e3c4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Ccircle cx='90' cy='30' r='26' fill='none' stroke='%23b08a5c' stroke-opacity='.12' stroke-width='5'/%3E%3C/svg%3E");border:3px double var(--madera2);border-radius:8px;padding:clamp(1.5rem,4vw,3.2rem);max-width:900px;margin:2rem auto 0;box-shadow:var(--sombra)}
+  .carta .cabeza{text-align:center;margin-bottom:2rem}
+  .carta .cabeza img{width:170px;margin:0 auto .8rem;border-radius:12px}
+  .carta .cabeza small{letter-spacing:.25em;text-transform:uppercase;font-weight:700;color:var(--madera2)}
+  .carta .cabeza h3{font-size:2.4rem;color:var(--tinta);margin:.3rem 0}
+  .carta .cabeza em{font-family:Fraunces,serif;color:var(--madera2)}
+  .carta-cols{display:grid;grid-template-columns:1fr 1fr;gap:2rem 3rem}
+  .carta h4{font-family:Fraunces,serif;font-size:1.35rem;color:var(--selva);border-bottom:1px solid #c8ad80;padding-bottom:.3rem;margin-bottom:.6rem}
+  .linea{display:flex;gap:.5rem;align-items:baseline;padding:.3rem 0}
+  .linea .p{flex:1;border-bottom:1px dotted #a48660;transform:translateY(-4px)}
+  .linea .pr{font-weight:800;color:var(--madera)}
+  .linea-desc{font-size:.82rem;color:#7a6a5b;margin-top:-.25rem}
+  .nota{font-size:.85rem;color:#7a6a5b;text-align:center;margin-top:1.8rem}
+
+  .qr-caja{max-width:900px;margin:2.5rem auto 0;display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:center;background:var(--selva);color:#fff;border-radius:24px;padding:2rem}
+  .qr-caja img{width:180px;height:180px;background:#fff;padding:10px;border-radius:16px}
+  .qr-caja h3{font-size:1.9rem;margin-bottom:.4rem}
+  .qr-caja p{color:#dfe9d6;margin-bottom:1rem}
+  .qr-caja .boton{color:#fff}
+
+  .mapa{border:0;width:100%;height:340px;border-radius:22px;box-shadow:var(--sombra)}
+  footer{background:var(--madera);color:var(--trigo2);text-align:center;padding:2.5rem 1rem;font-size:.9rem}
+  footer img{width:130px;margin:0 auto 1rem;border-radius:10px}
+  .flotante{position:fixed;right:1rem;bottom:1rem;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.3);z-index:20}
+  .flotante svg{width:30px;height:30px;fill:#fff}
+  .aviso-toast{position:fixed;left:50%;top:5.5rem;transform:translate(-50%,-300%);background:var(--selva);color:#fff;padding:.7rem 1.2rem;border-radius:999px;font-weight:700;z-index:50;transition:.3s}
+  .aviso-toast.ver{transform:translate(-50%,0)}
+
+  @media (max-width:800px){
+    .barra{flex-wrap:wrap;justify-content:center}
+    nav{margin:0;justify-content:center;order:3;width:100%}
+    nav a{padding:.35rem .6rem;font-size:.82rem}
+    .dos,.carta-cols,.qr-caja{grid-template-columns:1fr}
+    .qr-caja{text-align:center;justify-items:center}
+    .portada{background:linear-gradient(180deg,rgba(20,38,26,.78),rgba(20,38,26,.9)),url(img/cafetal.webp) 70% center/cover}
+  }
+  @media print{header,.flotante,.qr-caja .botones,footer,.cajon,.velo{display:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="barra">
+    <a href="#inicio"><img class="logo" src="img/logo.webp" alt="GraciasPaís"></a>
+    <nav>
+      <a href="#inicio" data-p="inicio">Inicio</a>
+      <a href="#tienda" data-p="tienda">Tienda</a>
+      <a href="#carta" data-p="carta">Carta</a>
+      <a href="#visitanos" data-p="visitanos">Visitanos</a>
+    </nav>
+    <button class="btn-carrito" onclick="abrirCarrito()">🛒 Carrito <b id="cuenta">0</b></button>
+  </div>
+</header>
+
+<main>
+<!-- ============ INICIO ============ -->
+<section class="pestana" id="p-inicio">
+  <div class="portada">
+    <div class="envoltorio">
+      <img class="logo-grande" src="img/logo.webp" alt="Logo de GraciasPaís">
+      <h1>Café <span class="script">100% colombiano</span> y sabores de nuestra tierra</h1>
+      <p>Cafetería de especialidad, pastelería artesanal y alimentos orgánicos y agroecológicos, sin conservantes.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <a class="boton lleno" href="#tienda">Comprar online</a>
+        <a class="boton" href="#carta">Ver la carta</a>
+      </div>
+    </div>
+    <div class="trigal"></div>
+  </div>
+
+  <div class="envoltorio" style="padding-top:1rem">
+    <div class="sellos">
+      <div class="sello"><span>☕</span><div><b>Café de especialidad</b><small>100% colombiano</small></div></div>
+      <div class="sello"><span>🌾</span><div><b>Orgánico y agroecológico</b><small>Sin conservantes</small></div></div>
+      <div class="sello"><span>🍞</span><div><b>Expertos en masa madre</b><small>Panes y pastelería artesanal</small></div></div>
+      <div class="sello"><span>🚚</span><div><b>Mayorista y minorista</b><small>Pedidos por WhatsApp</small></div></div>
+    </div>
+  </div>
+
+  <div class="envoltorio dos" style="padding-top:1rem">
+    <div class="foto-redonda"><img src="img/masa-madre.webp" alt="Pan de masa madre orgánico"></div>
+    <div>
+      <span class="etiqueta">Nuestro rincón</span>
+      <h2>Hecho con tiempo, <span class="script">como antes</span></h2>
+      <p class="bajada">En GraciasPaís elegimos harinas orgánicas, frutas agroecológicas y recetas sin apuro: panes de masa madre, granolas, budines, muffins y dulces que se hacen como en casa.</p>
+      <p class="cita">“Un rincón cálido que te abraza para encontrarse, compartir y disfrutar de lo nuestro.”</p>
+      <a class="boton verde" href="#tienda">Ver productos</a>
+    </div>
+  </div>
+
+  <section class="franja-cafe">
+    <div class="envoltorio dos">
+      <div>
+        <span class="etiqueta" style="color:var(--brote)">Del cafetal a tu taza</span>
+        <h2>Café de especialidad <span class="script" style="color:var(--trigo)">100% colombiano</span></h2>
+        <p class="bajada">Granos cosechados a mano en las montañas de Colombia y preparados con cuidado en cada taza. Vení a probarlo con algo de nuestra pastelería artesanal.</p>
+        <div style="margin-top:1.5rem"><a class="boton lleno" href="#carta">Ver la carta de cafetería</a></div>
+      </div>
+      <div class="cuadro"><img src="img/cafetal.webp" alt="Cuadro de un cafetero cosechando café en Colombia"></div>
+    </div>
+  </section>
+
+  <div class="envoltorio dos">
+    <div>
+      <span class="etiqueta">Pastelería artesanal</span>
+      <h2>Para la merienda <span class="script">perfecta</span></h2>
+      <p class="bajada">Muffins de chocolate con nueces, de frambuesa, alfajores de espelta con membrillo y budines con azúcar mascabo. Todo con harinas orgánicas.</p>
+      <div style="margin-top:1.5rem"><a class="boton verde" href="#tienda" onclick="filtroInicial='Facturas y pastelería'">Ver pastelería</a></div>
+    </div>
+    <div class="foto-redonda"><img src="img/muffins.webp" alt="Muffins de chocolate artesanales"></div>
+  </div>
+</section>
+
+<!-- ============ TIENDA ============ -->
+<section class="pestana" id="p-tienda">
+  <div class="envoltorio">
+    <span class="etiqueta">Tienda online</span>
+    <h2>Elegí, sumá al carrito <span class="script">y listo</span></h2>
+    <p class="bajada">Armá tu pedido y mandalo por WhatsApp: te confirmamos disponibilidad y coordinamos el retiro o el envío.</p>
+    <div class="filtros" id="filtros"></div>
+    <div class="grilla" id="grilla"></div>
+    <div class="mayorista">
+      <div><b style="font-size:1.1rem;color:var(--madera)">¿Tenés un comercio?</b><br><span style="color:#6a5848">También vendemos por mayor. Pedinos la lista de precios mayoristas.</span></div>
+      <a class="boton" href="https://wa.me/5491130495346?text=Hola%20GraciasPa%C3%ADs!%20Quisiera%20la%20lista%20de%20precios%20mayoristas" target="_blank" rel="noopener">Pedir lista mayorista</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CARTA ============ -->
+<section class="pestana" id="p-carta">
+  <div class="envoltorio">
+    <div style="text-align:center">
+      <span class="etiqueta">Carta del local</span>
+      <h2>Para disfrutar <span class="script">acá</span></h2>
+    </div>
+
+    <div class="carta">
+      <div class="cabeza">
+        <img src="img/logo.webp" alt="GraciasPaís">
+        <small>Cafetería de especialidad &amp; pastelería artesanal</small>
+        <h3>Carta menú</h3>
+        <em>“Un rincón cálido que te abraza para encontrarse, compartir y disfrutar de lo nuestro.”</em>
+      </div>
+      <div class="carta-cols">
+        <div>
+          <h4>☕ Cafetería · 100% colombiano</h4>
+          <div class="linea"><span>Espresso</span><span class="p"></span><span class="pr">$ —</span></div>
+          <div class="linea"><span>Cortado</span><span class="p"></span><span class="pr">$ —</span></div>
+          <div class="linea"><span>Café con leche</span><span class="p"></span><span class="pr">$ —</span></div>
+          <div class="linea"><span>Capuccino</span><span class="p"></span><span class="pr">$ —</span></div>
+          <div class="linea"><span>Latte</span><span class="p"></span><span class="pr">$ —</span></div>
+          <div class="linea"><span>Té e infusiones</span><span class="p"></span><span class="pr">$ —</span></div>
+        </div>
+        <div>
+          <h4>🥐 Pastelería artesanal</h4>
+          <div class="linea"><span>Muffin de chocolate</span><span class="p"></span><span class="pr">$4.000</span></div>
+          <div class="linea-desc">Cacao, azúcar mascabo y nueces</div>
+          <div class="linea"><span>Muffin de frambuesa</span><span class="p"></span><span class="pr">$4.000</span></div>
+          <div class="linea"><span>Alfajor de espelta y membrillo</span><span class="p"></span><span class="pr">$3.500</span></div>
+          <div class="linea"><span>Budín de banana</span><span class="p"></span><span class="pr">$6.800</span></div>
+        </div>
+        <div>
+          <h4>🥛 Para acompañar</h4>
+          <div class="linea"><span>Yogurt griego con frutilla</span><span class="p"></span><span class="pr">$9.800</span></div>
+          <div class="linea-desc">De granja, certificado agroecológico</div>
+          <div class="linea"><span>Yogurt de vainilla</span><span class="p"></span><span class="pr">$7.500</span></div>
+          <div class="linea"><span>Granola tradicional 250 g</span><span class="p"></span><span class="pr">$6.300</span></div>
+        </div>
+        <div>
+          <h4>🍞 Para llevar</h4>
+          <div class="linea"><span>Pan de masa madre 600 g</span><span class="p"></span><span class="pr">$4.600</span></div>
+          <div class="linea"><span>Pan multicereal 500 g</span><span class="p"></span><span class="pr">$5.000</span></div>
+          <div class="linea"><span>Pan de espelta 500 g</span><span class="p"></span><span class="pr">$5.800</span></div>
+          <div class="linea-desc">Y todo lo de la <a href="#tienda">tienda</a> 🌾</div>
+        </div>
+      </div>
+      <p class="nota">Los precios de cafetería se completan con los del local. La carta se actualiza en el momento, sin reimprimir.</p>
+    </div>
+
+    <div class="qr-caja">
+      <img id="qr" alt="Código QR de la carta de GraciasPaís">
+      <div>
+        <span class="etiqueta" style="color:var(--brote)">Carta con QR</span>
+        <h3>La carta en el celular de cada mesa</h3>
+        <p>Imprimí este código y ponelo en las mesas: tus clientes lo escanean con la cámara y ven esta carta siempre al día.</p>
+        <div class="botones" style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <a class="boton lleno" id="bajar-qr" href="#" download="qr-carta-graciaspais.png" style="color:var(--madera)">Descargar QR</a>
+          <button class="boton" type="button" onclick="window.print()">Imprimir carta</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VISITANOS ============ -->
+<section class="pestana" id="p-visitanos">
+  <div class="envoltorio dos" style="align-items:start">
+    <div>
+      <span class="etiqueta">Visitanos</span>
+      <h2>Te esperamos <span class="script">con un cafecito</span></h2>
+      <p class="bajada" style="margin-bottom:1.5rem">📍 General Rodríguez<br>🕘 9:00 a 13:00 y 17:00 a 19:30 h<br>⭐ 4,9 en Google</p>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <a class="boton verde" href="https://wa.me/5491130495346" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="boton" href="https://maps.app.goo.gl/XfES1Gy9bDcjkMxC9" target="_blank" rel="noopener" style="color:var(--madera)">Cómo llegar</a>
+        <a class="boton" href="https://www.instagram.com/graciaspais/" target="_blank" rel="noopener" style="color:var(--madera)">@graciaspais</a>
+      </div>
+    </div>
+    <iframe class="mapa" loading="lazy" title="Mapa de GraciasPaís"
+      src="https://www.google.com/maps?cid=9924667580500986588&output=embed"></iframe>
+  </div>
+</section>
+</main>
+
+<footer>
+  <img src="img/logo.webp" alt="GraciasPaís">
+  Cafetería de especialidad · Pastelería artesanal · Productos orgánicos y agroecológicos<br>
+  General Rodríguez · <a href="https://www.instagram.com/graciaspais/">@graciaspais</a><br><br>
+  <small>Página de muestra · Diseño: Sol</small>
+</footer>
+
+<!-- carrito -->
+<div class="velo" id="velo" onclick="cerrarCarrito()"></div>
+<aside class="cajon" id="cajon" aria-label="Carrito">
+  <header><h3>Tu pedido</h3><button onclick="cerrarCarrito()" aria-label="Cerrar">×</button></header>
+  <div class="items" id="items"></div>
+  <div class="cierre">
+    <div class="total"><span>Total</span><span id="total">$0</span></div>
+    <input id="c-nombre" placeholder="Tu nombre">
+    <select id="c-entrega"><option>Retiro en el local</option><option>Envío a domicilio (a coordinar)</option></select>
+    <button class="boton verde" onclick="pedir()">Enviar pedido por WhatsApp</button>
+  </div>
+</aside>
+<div class="aviso-toast" id="toast">Agregado al carrito ✓</div>
+
+<a class="flotante" href="https://wa.me/5491130495346" target="_blank" rel="noopener" aria-label="Escribinos por WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>
+</a>
+
+<script>
+const WA = '5491130495346';
+const PRODUCTOS = [
+  {id:'masa',   cat:'Panes orgánicos', n:'Pan de masa madre 600 g', d:'Harina 000 orgánica, masa madre y sal.', p:4600, img:'img/masa-madre.webp'},
+  {id:'multi',  cat:'Panes orgánicos', n:'Pan multicereal 500 g', d:'Harina integral, semillas de girasol, sésamo y lino, azúcar orgánica.', p:5000, img:'img/pan-multicereal.png'},
+  {id:'espelta',cat:'Panes orgánicos', n:'Pan de espelta 500 g', d:'Harina de espelta integral orgánica, molida a piedra.', p:5800, e:'🌾'},
+  {id:'budin',  cat:'Panificados', n:'Budín de banana', d:'Banana, azúcar mascabo y harina integral.', p:6800, img:'img/budin-banana.png'},
+  {id:'craker', cat:'Panificados', n:'Crackers de lino 150 g', d:'Harina integral orgánica, lino, avena, sal y aceite de girasol.', p:3000, e:'🥨'},
+  {id:'gran5',  cat:'Granolas', n:'Granola tradicional 500 g', d:'Avena, maní, canela, girasol, sésamo, sal y aceite de girasol.', p:11600, img:'img/granola.webp'},
+  {id:'granc',  cat:'Granolas', n:'Granola de coco 500 g', d:'Avena, coco, almendras, girasol y sésamo integral.', p:13000, e:'🥥'},
+  {id:'gran2',  cat:'Granolas', n:'Granola tradicional 250 g', d:'Avena, girasol, sésamo, maní, aceite de girasol y miel.', p:6300, img:'img/granola.webp'},
+  {id:'mufch',  cat:'Facturas y pastelería', n:'Muffin de chocolate', d:'Harina orgánica, azúcar mascabo, cacao, chocolate y nueces.', p:4000, img:'img/muffins.webp'},
+  {id:'muffr',  cat:'Facturas y pastelería', n:'Muffin de frambuesa', d:'Harina y azúcar orgánicas, frambuesas.', p:4000, e:'🧁'},
+  {id:'alfa',   cat:'Facturas y pastelería', n:'Alfajor de espelta con membrillo', d:'Harina de espelta orgánica, maicena y membrillo orgánico.', p:3500, e:'🍪'},
+  {id:'yogg',   cat:'Lácteos agroecológicos', n:'Yogurt griego con frutilla', d:'Yogurt griego de granja, certificado agroecológico.', p:9800, img:'img/yogurt-griego.png'},
+  {id:'yogv',   cat:'Lácteos agroecológicos', n:'Yogurt de vainilla', d:'Yogurt, azúcar orgánica y vainilla.', p:7500, e:'🥛'},
+  {id:'yogf',   cat:'Lácteos agroecológicos', n:'Yogurt de frutilla natural', d:'Yogurt, frutilla y azúcar orgánica.', p:7800, e:'🍓'},
+  {id:'dcir',   cat:'Dulces y mermeladas', n:'Dulce de ciruela agroecológico', d:'Ciruela y azúcar orgánica.', p:8500, img:'img/dulce-ciruela.png'},
+  {id:'dfru',   cat:'Dulces y mermeladas', n:'Dulce de frutilla agroecológico', d:'Frutilla y azúcar orgánica.', p:8500, e:'🍓'},
+  {id:'dmem',   cat:'Dulces y mermeladas', n:'Dulce de membrillo agroecológico', d:'Membrillo y azúcar orgánica.', p:8500, e:'🍐'},
+];
+const plata = n => '$' + n.toLocaleString('es-AR');
+let filtroInicial = null;
+
+// ---------- pestañas
+const PESTANAS = ['inicio','tienda','carta','visitanos'];
+function mostrar(){
+  const id = (location.hash || '#inicio').slice(1);
+  const p = PESTANAS.includes(id) ? id : 'inicio';
+  document.querySelectorAll('.pestana').forEach(s => s.classList.toggle('activa', s.id === 'p-' + p));
+  document.querySelectorAll('nav a').forEach(a => a.classList.toggle('activa', a.dataset.p === p));
+  if (p === 'tienda' && filtroInicial){ filtrar(filtroInicial); filtroInicial = null; }
+  window.scrollTo({top:0, behavior:'instant'});
+}
+addEventListener('hashchange', mostrar);
+
+// ---------- tienda
+const CATS = ['Todo', ...new Set(PRODUCTOS.map(p => p.cat))];
+let catActiva = 'Todo';
+function filtrar(c){
+  catActiva = c;
+  document.getElementById('filtros').innerHTML = CATS.map(x =>
+    `<button class="${x===c?'activa':''}" onclick="filtrar('${x}')">${x}</button>`).join('');
+  document.getElementById('grilla').innerHTML = PRODUCTOS.filter(p => c==='Todo' || p.cat===c).map(p => `
+    <article class="prod">
+      <div class="img">${p.img ? `<img src="${p.img}" alt="${p.n}" loading="lazy">` : p.e}</div>
+      <div class="cuerpo">
+        <span class="cat">${p.cat}</span>
+        <h3>${p.n}</h3>
+        <p>${p.d}</p>
+        <div class="pie"><span class="precio">${plata(p.p)}</span>
+          <button class="agregar" aria-label="Agregar ${p.n}" onclick="sumar('${p.id}', this)">+</button></div>
+      </div>
+    </article>`).join('');
+}
+
+// ---------- carrito
+let carrito = {};
+try { carrito = JSON.parse(localStorage.getItem('carrito-graciaspais') || '{}'); } catch(e) {}
+function guardarCarrito(){ try { localStorage.setItem('carrito-graciaspais', JSON.stringify(carrito)); } catch(e) {} pintarCarrito(); }
+function sumar(id, boton){
+  carrito[id] = (carrito[id] || 0) + 1; guardarCarrito();
+  if (boton){ boton.classList.add('ok'); boton.textContent = '✓'; setTimeout(() => { boton.classList.remove('ok'); boton.textContent = '+'; }, 900); }
+  const t = document.getElementById('toast'); t.classList.add('ver'); clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('ver'), 1400);
+}
+function cambiar(id, d){ carrito[id] = (carrito[id] || 0) + d; if (carrito[id] <= 0) delete carrito[id]; guardarCarrito(); }
+function lineas(){ return Object.entries(carrito).map(([id, c]) => ({...PRODUCTOS.find(p => p.id === id), c})).filter(x => x.n); }
+function pintarCarrito(){
+  const ls = lineas();
+  document.getElementById('cuenta').textContent = ls.reduce((a, x) => a + x.c, 0);
+  document.getElementById('total').textContent = plata(ls.reduce((a, x) => a + x.c * x.p, 0));
+  document.getElementById('items').innerHTML = ls.length ? ls.map(x => `
+    <div class="item"><div><b>${x.n}</b><br><small>${plata(x.p)} c/u</small></div>
+      <div class="cant"><button onclick="cambiar('${x.id}',-1)">−</button><b>${x.c}</b><button onclick="cambiar('${x.id}',1)">+</button></div></div>`).join('')
+    : '<div class="vacio">🛒<br>Tu carrito está vacío.<br><a href="#tienda" onclick="cerrarCarrito()">Ver productos</a></div>';
+}
+function abrirCarrito(){ document.getElementById('cajon').classList.add('abierto'); document.getElementById('velo').classList.add('abierto'); }
+function cerrarCarrito(){ document.getElementById('cajon').classList.remove('abierto'); document.getElementById('velo').classList.remove('abierto'); }
+function pedir(){
+  const ls = lineas();
+  if (!ls.length){ alert('Todavía no agregaste productos.'); return; }
+  const nombre = document.getElementById('c-nombre').value.trim();
+  const total = ls.reduce((a, x) => a + x.c * x.p, 0);
+  const txt = `¡Hola GraciasPaís! 👋 Quiero hacer este pedido:\n\n` +
+    ls.map(x => `• ${x.c} x ${x.n} — ${plata(x.c * x.p)}`).join('\n') +
+    `\n\n*Total: ${plata(total)}*\nEntrega: ${document.getElementById('c-entrega').value}` + (nombre ? `\nNombre: ${nombre}` : '');
+  window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(txt), '_blank');
+}
+
+// ---------- QR de la carta
+const urlCarta = location.origin + location.pathname + '#carta';
+const qr = 'https://api.qrserver.com/v1/create-qr-code/?size=400x400&margin=0&color=30-58-40&data=' + encodeURIComponent(urlCarta);
+document.getElementById('qr').src = qr;
+document.getElementById('bajar-qr').href = qr;
+
+filtrar('Todo'); pintarCarrito(); mostrar();
+</script>
+</body>
+</html>
